@@ -325,13 +325,13 @@ table 80009 "E3 Item Staging Master Temp"
             Caption = 'Purchase UOM';
             DataClassification = ToBeClassified;
         }
-        field(45; "Sales UOm Conversion"; Text[20])
+        field(45; "Sales UOm Conversion"; integer)
 
         {
             Caption = 'Sales UOM Conversion';
             DataClassification = ToBeClassified;
         }
-        field(46; "Purch Uom Conversion"; Text[20])
+        field(46; "Purch Uom Conversion"; integer)
 
         {
             Caption = 'Purch UOM Conversion';

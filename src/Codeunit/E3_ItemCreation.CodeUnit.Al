@@ -117,10 +117,39 @@ codeunit 80001 "E3 Item Creation"
             ItemRec.Type := "Item Type"::Service
         else if (ItemMaster."Product Type" = "E3 product type"::NonInventory) then
             ItemRec.Type := "Item Type"::"Non-Inventory";
+        EnsureItemUnitOfMeasure(ItemMaster."New Unique Product Code", ItemMaster."Sales UOM", ItemMaster."Sales UOm Conversion");
+        EnsureItemUnitOfMeasure(ItemMaster."New Unique Product Code", ItemMaster."Purchase UOM", ItemMaster."Purch UOm Conversion");
+
+        ItemRec.Validate("Sales Unit of Measure", ItemMaster."Sales UOM");
+
+        ItemRec.Validate("Purch. Unit of Measure", ItemMaster."Purchase UOM");
         ItemRec.Insert(true);
         //Update staging table
         ItemMaster."Item Created" := true;
+
         ItemMaster.Modify();
         exit(true);
     end;
+
+    procedure EnsureItemUnitOfMeasure(ItemNo: Code[20]; UnitOfMeasureCode: Code[10]; QtyPerUnitOfMeasure: Decimal)
+    var
+        ItemUnitOfMeasure: Record "Item Unit of Measure";
+    begin
+        if ItemNo = '' then
+            Error('Item No. must not be blank.');
+        if UnitOfMeasureCode = '' then
+            Error('Unit of Measure Code must not be blank.');
+        if QtyPerUnitOfMeasure <= 0 then
+            Error('Qty. per Unit of Measure must be greater than 0.');
+
+        if ItemUnitOfMeasure.Get(ItemNo, UnitOfMeasureCode) then
+            exit;
+
+        ItemUnitOfMeasure.Init();
+        ItemUnitOfMeasure."Item No." := ItemNo;
+        ItemUnitOfMeasure.Code := UnitOfMeasureCode;
+        ItemUnitOfMeasure."Qty. per Unit of Measure" := QtyPerUnitOfMeasure;
+        ItemUnitOfMeasure.Insert(true);
+    end;
+
 }

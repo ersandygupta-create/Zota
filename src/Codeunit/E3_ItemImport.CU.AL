@@ -3,6 +3,7 @@ codeunit 80002 "E3 Item Import"
     procedure ImportExcel()
     var
         FileName: Text;
+        CellText: Text;
         SheetName: Text;
         InStr: InStream;
         ExcelBuffer: Record "Excel Buffer" temporary;
@@ -101,9 +102,21 @@ codeunit 80002 "E3 Item Import"
 
             ItemTempTable.Rating := GetCellValue(ExcelBuffer, RowNo, 26);
             ItemTempTable."Sales UOM" := GetCellValue(ExcelBuffer, RowNo, 27);
-            ItemTempTable."Sales UOm Conversion" := GetCellValue(ExcelBuffer, RowNo, 28);
+            CellText := DelChr(GetCellValue(ExcelBuffer, RowNo, 28), '<>', ' ');
+            if CellText <> '' then begin
+                if not Evaluate(ItemTempTable."Sales UOm Conversion", CellText) then
+                    Error('Invalid integer value "%1" in row %2.', CellText, RowNo);
+            end else
+                ItemTempTable."Sales UOm Conversion" := 0;
+
             ItemTempTable."Purchase UOM" := GetCellValue(ExcelBuffer, RowNo, 29);
-            ItemTempTable."Purch Uom Conversion" := GetCellValue(ExcelBuffer, RowNo, 30);
+            CellText := DelChr(GetCellValue(ExcelBuffer, RowNo, 30), '<>', ' ');
+            if CellText <> '' then begin
+                if not Evaluate(ItemTempTable."purch UOm Conversion", CellText) then
+                    Error('Invalid integer value "%1" in row %2.', CellText, RowNo);
+            end else
+                ItemTempTable."purch UOm Conversion" := 0;
+
             //  ItemTempTable.
             if (ItemTempTable."Division Code" <> '') then
                 ItemTempTable.Insert();
@@ -239,6 +252,7 @@ codeunit 80002 "E3 Item Import"
                     ErrorList.Add(
                         'Row ' + Format(RowNo) +
                         ' : Dosage ' + ItemTempTable."Dosage From" + ' not found');
+
                 end
                 else
                     ItemStaging."Dosage From" := ItemTempTable."Dosage From";
@@ -266,11 +280,36 @@ codeunit 80002 "E3 Item Import"
                 ItemStaging."Product Type" := ItemTempTable."Product Type";
                 ItemStaging."Item Type" := ItemTempTable."Item Type";
                 ItemStaging.Rating := ItemTempTable.Rating;
-                ItemStaging."Sales UOM" := ItemTempTable."Sales UOM";
-                ItemStaging."Purchase UOM" := ItemTempTable."Purchase UOM";
-                ItemStaging."Sales UOm Conversion" := ItemTempTable."Sales UOm Conversion";
-                ItemStaging."Purch Uom Conversion" := ItemTempTable."Purch Uom Conversion";
-
+                if not UnitOfMeasure.Get(ItemTempTable."Sales UOM") then begin
+                    insert := false;
+                    ErrorList.Add(
+                        'Row ' + Format(RowNo) +
+                        ' : Sales UOM ' + ItemTempTable.UOM + ' not found');
+                end else
+                    ItemStaging."Sales UOM" := ItemTempTable."Sales UOM";
+                if not UnitOfMeasure.Get(ItemTempTable."Purchase UOM") then begin
+                    insert := false;
+                    ErrorList.Add(
+                        'Row ' + Format(RowNo) +
+                        ' : Purch UOM ' + ItemTempTable.UOM + ' not found');
+                end else
+                    ItemStaging."Purchase UOM" := ItemTempTable."Purchase UOM";
+                if ItemTempTable."Sales UOm Conversion" <> 0 then
+                    ItemStaging."Sales UOm Conversion" := ItemTempTable."Sales UOm Conversion"
+                else begin
+                    insert := false;
+                    ErrorList.Add(
+                        'Row ' + Format(RowNo) +
+                        ' : Sales UOM Conversion' + Format(ItemTempTable."Sales UOm Conversion") + ' not found');
+                end;
+                if ItemTempTable."Purch UOm Conversion" <> 0 then
+                    ItemStaging."Purch UOm Conversion" := ItemTempTable."Purch UOm Conversion"
+                else begin
+                    insert := false;
+                    ErrorList.Add(
+                        'Row ' + Format(RowNo) +
+                        ' : Purch UOM Conversion' + Format(ItemTempTable."Purch UOm Conversion") + ' not found');
+                end;
 
                 if insert then begin
                     ItemStaging.NumSequenceCode();

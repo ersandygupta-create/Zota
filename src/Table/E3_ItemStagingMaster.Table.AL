@@ -320,13 +320,13 @@ table 80005 "E3 Item Staging Master"
             Caption = 'Purchase UOM';
             DataClassification = ToBeClassified;
         }
-        field(44; "Sales UOm Conversion"; Text[20])
+        field(44; "Sales UOm Conversion"; integer)
 
         {
             Caption = 'Sales UOM Conversion';
             DataClassification = ToBeClassified;
         }
-        field(45; "Purch Uom Conversion"; Text[20])
+        field(45; "Purch Uom Conversion"; Integer)
 
         {
             Caption = 'Purch UOM Conversion';

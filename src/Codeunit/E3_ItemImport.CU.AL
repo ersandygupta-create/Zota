@@ -29,6 +29,12 @@ codeunit 80002 "E3 Item Import"
         k: Integer;
         LastEntryNo: Integer;
         ItemTempTable: Record "E3 Item Staging Master Temp";
+        PurchUnit: Text[20];
+        SalesUnit: Text[20];
+        SalesConv: Integer;
+        PurchConv: Integer;
+
+
 
 
     begin
@@ -94,6 +100,11 @@ codeunit 80002 "E3 Item Import"
             ItemTempTable."Description 6" := GetCellValue(ExcelBuffer, RowNo, 25);
 
             ItemTempTable.Rating := GetCellValue(ExcelBuffer, RowNo, 26);
+            ItemTempTable."Sales UOM" := GetCellValue(ExcelBuffer, RowNo, 27);
+            ItemTempTable."Sales UOm Conversion" := GetCellValue(ExcelBuffer, RowNo, 28);
+            ItemTempTable."Purchase UOM" := GetCellValue(ExcelBuffer, RowNo, 29);
+            ItemTempTable."Purch Uom Conversion" := GetCellValue(ExcelBuffer, RowNo, 30);
+            //  ItemTempTable.
             if (ItemTempTable."Division Code" <> '') then
                 ItemTempTable.Insert();
         end;
@@ -255,6 +266,10 @@ codeunit 80002 "E3 Item Import"
                 ItemStaging."Product Type" := ItemTempTable."Product Type";
                 ItemStaging."Item Type" := ItemTempTable."Item Type";
                 ItemStaging.Rating := ItemTempTable.Rating;
+                ItemStaging."Sales UOM" := ItemTempTable."Sales UOM";
+                ItemStaging."Purchase UOM" := ItemTempTable."Purchase UOM";
+                ItemStaging."Sales UOm Conversion" := ItemTempTable."Sales UOm Conversion";
+                ItemStaging."Purch Uom Conversion" := ItemTempTable."Purch Uom Conversion";
 
 
                 if insert then begin

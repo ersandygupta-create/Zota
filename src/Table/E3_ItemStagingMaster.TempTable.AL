@@ -313,6 +313,30 @@ table 80009 "E3 Item Staging Master Temp"
             AutoIncrement = true;
             DataClassification = SystemMetadata;
         }
+        field(43; "Sales UOM"; Text[20])
+
+        {
+            Caption = 'Sales UOM';
+            DataClassification = ToBeClassified;
+        }
+        field(44; "Purchase UOM"; Text[20])
+
+        {
+            Caption = 'Purchase UOM';
+            DataClassification = ToBeClassified;
+        }
+        field(45; "Sales UOm Conversion"; Text[20])
+
+        {
+            Caption = 'Sales UOM Conversion';
+            DataClassification = ToBeClassified;
+        }
+        field(46; "Purch Uom Conversion"; Text[20])
+
+        {
+            Caption = 'Purch UOM Conversion';
+            DataClassification = ToBeClassified;
+        }
     }
     keys
     {

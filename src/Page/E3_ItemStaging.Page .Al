@@ -122,6 +122,10 @@ page 80005 "E3 Item Staging List"
                 field("Item Creation Date time"; Rec."Item Creation Date time") { }
                 field("Modified by"; Rec."Modified by") { }
                 field("Modified DateTime"; Rec."Modified DateTime") { }
+                field("Sales UOM"; Rec."Sales UOM") { }
+                field("Sales UOm Conversion"; Rec."Sales UOm Conversion") { }
+                field("Purchase UOM"; Rec."Purchase UOM") { }
+                field("Purch Uom Conversion"; Rec."Purch Uom Conversion") { }
 
 
             }

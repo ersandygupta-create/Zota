@@ -308,6 +308,31 @@ table 80005 "E3 Item Staging Master"
             DataClassification = ToBeClassified;
         }
 
+        field(42; "Sales UOM"; Text[20])
+
+        {
+            Caption = 'Sales UOM';
+            DataClassification = ToBeClassified;
+        }
+        field(43; "Purchase UOM"; Text[20])
+
+        {
+            Caption = 'Purchase UOM';
+            DataClassification = ToBeClassified;
+        }
+        field(44; "Sales UOm Conversion"; Text[20])
+
+        {
+            Caption = 'Sales UOM Conversion';
+            DataClassification = ToBeClassified;
+        }
+        field(45; "Purch Uom Conversion"; Text[20])
+
+        {
+            Caption = 'Purch UOM Conversion';
+            DataClassification = ToBeClassified;
+        }
+
     }
     keys
     {
